@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraveBite | Premium Food Delivery</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-burger"></i> CraveBite
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="restaurants.html">Restaurants</a>
+            <a href="menu.html">Menu</a>
+            <a href="orders.html">Orders</a>
+        </div>
+        <div class="nav-actions">
+            <button class="cart-btn" onclick="window.location.href='cart.html'"><i class="fa-solid fa-cart-shopping"></i> <span class="badge" id="cart-badge">0</span></button>
+            <a href="signin.html" class="login-btn" style="text-decoration:none;">Sign In</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Craving Something <span class="highlight">Delicious?</span></h1>
+            <p>Get the best food from top restaurants delivered fast and fresh to your door.</p>
+            <div class="search-bar">
+                <i class="fa-solid fa-location-dot"></i>
+                <input type="text" placeholder="Enter your delivery address">
+                <button class="primary-btn">Find Food</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="glass-card blob-bg">
+                <img src="https://loremflickr.com/800/800/pizza,delicious?lock=100" alt="Delicious Pizza">
+            </div>
+        </div>
+    </header>
+
+    <!-- Popular Restaurants -->
+    <section class="restaurants-section">
+        <div class="section-header">
+            <h2>Popular Restaurants Near You</h2>
+            <a href="#" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="restaurant-grid" id="restaurant-grid">
+            <!-- Restaurant Cards dynamically injected here by JS -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="brand-info">
+                <h3><i class="fa-solid fa-burger"></i> CraveBite</h3>
+                <p>Delivering happiness, one bite at a time.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Refund Policy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CraveBite. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

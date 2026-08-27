@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | CraveBite</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .orders-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            min-height: 60vh;
+        }
+        .orders-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .orders-header h1 {
+            font-size: 2.5rem;
+        }
+        .order-card {
+            background: var(--dark-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .order-header-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+        .order-id {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+        .order-date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .order-status {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .dish-list {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+        .dish-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+        .dish-name {
+            font-weight: 600;
+        }
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 1rem;
+        }
+        .order-total {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        .delivery-address-display {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .empty-orders {
+            text-align: center;
+            padding: 5rem 0;
+            color: var(--text-muted);
+        }
+        .empty-orders i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--glass-border);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-burger"></i> CraveBite
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="restaurants.html">Restaurants</a>
+            <a href="menu.html">Menu</a>
+            <a href="orders.html" class="active">Orders</a>
+        </div>
+        <div class="nav-actions">
+            <button class="cart-btn" onclick="window.location.href='cart.html'"><i class="fa-solid fa-cart-shopping"></i> <span class="badge" id="cart-badge">0</span></button>
+            <a href="index.html" class="login-btn" style="text-decoration:none;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="orders-container">
+        <div class="orders-header">
+            <h1>My <span class="highlight">Orders</span></h1>
+        </div>
+        
+        <div id="orders-content">
+            <!-- Orders injected here -->
+        </div>
+    </div>
+
+    <script src="orders.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

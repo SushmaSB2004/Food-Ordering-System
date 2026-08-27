@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | CraveBite</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--darker-bg);
+            position: relative;
+            overflow: hidden;
+            padding: 2rem 0;
+        }
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: var(--primary-color);
+            filter: blur(150px);
+            opacity: 0.15;
+            bottom: -10%;
+            left: -10%;
+            z-index: 0;
+            border-radius: 50%;
+        }
+        .auth-box {
+            width: 100%;
+            max-width: 450px;
+            padding: 3rem 2rem;
+            text-align: center;
+            z-index: 1;
+        }
+        .auth-box h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+        }
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 1rem;
+            background: var(--dark-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .input-group input:focus, .input-group select:focus {
+            border-color: var(--primary-color);
+        }
+        .input-group select {
+            appearance: none;
+        }
+        .full-width {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+        .auth-links {
+            margin-top: 2rem;
+            color: var(--text-muted);
+        }
+        .auth-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .logo-auth {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box glass-card">
+            <div class="logo-auth"><i class="fa-solid fa-burger"></i></div>
+            <h2>Create Account</h2>
+            <form class="auth-form" id="signup-form">
+                <div class="input-group">
+                    <input type="text" id="signup-name" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="signup-email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="signup-phone" placeholder="Phone Number" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="signup-password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="primary-btn full-width">Register</button>
+            </form>
+            <script>
+                document.getElementById('signup-form').addEventListener('submit', function(e) {
+                    try {
+                        e.preventDefault();
+                        
+                        const name = document.getElementById('signup-name').value.trim();
+                        const email = document.getElementById('signup-email').value.trim();
+                        const phone = document.getElementById('signup-phone').value.trim();
+                        const password = document.getElementById('signup-password').value;
+                        
+                        let users = [];
+                        try {
+                            const parsed = JSON.parse(localStorage.getItem('users'));
+                            if (Array.isArray(parsed)) {
+                                users = parsed;
+                            } else {
+                                localStorage.removeItem('users'); // Clear corrupted data
+                            }
+                        } catch (err) {
+                            localStorage.removeItem('users');
+                        }
+                        
+                        if (users.find(u => u.email === email)) {
+                            alert('Email already registered! Please sign in.');
+                            return;
+                        }
+                        
+                        users.push({ name, email, phone, password });
+                        localStorage.setItem('users', JSON.stringify(users));
+                        
+                        alert('Registration successful! Please sign in.');
+                        window.location.href = 'signin.html';
+                    } catch (error) {
+                        alert('Error during registration: ' + error.message);
+                        console.error(error);
+                    }
+                });
+            </script>
+            <div class="auth-links">
+                <p>Already have an account? <a href="signin.html">Sign In here</a></p>
+                <p style="margin-top: 10px;"><a href="index.html">Back to Home</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

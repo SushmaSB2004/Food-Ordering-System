@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | CraveBite</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cart-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            min-height: 60vh;
+        }
+        .cart-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .cart-header h1 {
+            font-size: 2.5rem;
+        }
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            background: var(--dark-bg);
+            padding: 1rem;
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+        }
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-right: 1.5rem;
+        }
+        .item-details {
+            flex: 1;
+        }
+        .item-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+        .item-details p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 0 2rem;
+        }
+        .qty-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .qty-btn:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .item-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            min-width: 80px;
+            text-align: right;
+        }
+        .cart-summary {
+            background: var(--dark-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+            text-align: right;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        .summary-total {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            border-top: 1px solid var(--glass-border);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+        .place-order-btn {
+            background: #2ecc71;
+            border: none;
+            color: white;
+            padding: 1rem 3rem;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: all 0.3s;
+        }
+        .place-order-btn:hover {
+            background: #27ae60;
+            transform: scale(1.05);
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 5rem 0;
+            color: var(--text-muted);
+        }
+        .empty-cart i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--glass-border);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-burger"></i> CraveBite
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="restaurants.html">Restaurants</a>
+            <a href="menu.html">Menu</a>
+            <a href="orders.html">Orders</a>
+        </div>
+        <div class="nav-actions">
+            <a href="index.html" class="login-btn" style="text-decoration:none;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="cart-container">
+        <div class="cart-header">
+            <h1>Your <span class="highlight">Cart</span></h1>
+        </div>
+        
+        <div id="cart-content">
+            <!-- Items will be injected here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom" style="border-top:none; padding-top:1rem;">
+            <p>&copy; 2026 CraveBite. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+</body>
+</html>

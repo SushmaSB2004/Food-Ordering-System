@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurants | CraveBite</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-burger"></i> CraveBite
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="restaurants.html" class="active">Restaurants</a>
+            <a href="menu.html">Menu</a>
+            <a href="orders.html">Orders</a>
+        </div>
+        <div class="nav-actions">
+            <button class="cart-btn" onclick="window.location.href='cart.html'"><i class="fa-solid fa-cart-shopping"></i> <span class="badge" id="cart-badge">0</span></button>
+            <a href="signin.html" class="login-btn" style="text-decoration:none;">Sign In</a>
+        </div>
+    </nav>
+
+    <div class="menu-header" style="padding: 3rem 5% 1rem; text-align: center;">
+        <h1 style="font-size: 3rem; margin-bottom: 1rem;">Our Partner <span class="highlight">Restaurants</span></h1>
+        <p style="color: var(--text-muted); font-size: 1.2rem;">Choose from the best rated spots in town.</p>
+    </div>
+
+    <section class="restaurants-section" style="padding-top: 1rem; min-height: 50vh;">
+        <div class="restaurant-grid" id="restaurant-grid">
+            <!-- Restaurant Cards dynamically injected here by JS -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom" style="border-top:none; padding-top:1rem;">
+            <p>&copy; 2026 CraveBite. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

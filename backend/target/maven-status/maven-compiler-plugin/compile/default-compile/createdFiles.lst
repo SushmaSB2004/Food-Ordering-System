@@ -1,0 +1,11 @@
+com\fooddelivery\backend\model\MenuItem.class
+com\fooddelivery\backend\model\Order.class
+com\fooddelivery\backend\BackendApplication.class
+com\fooddelivery\backend\model\OrderStatus.class
+com\fooddelivery\backend\model\User.class
+com\fooddelivery\backend\repository\OrderRepository.class
+com\fooddelivery\backend\repository\UserRepository.class
+com\fooddelivery\backend\model\Restaurant.class
+com\fooddelivery\backend\model\Role.class
+com\fooddelivery\backend\repository\MenuItemRepository.class
+com\fooddelivery\backend\repository\RestaurantRepository.class
